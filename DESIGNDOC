@@ -1,0 +1,34 @@
+1. Overview
+Hey, MyTerm is a chill, multi-tab terminal emulator I whipped up in C with X11, running /bin/bash. 
+
+2. System Architecture
+- Components: A main event loop to keep things ticking, terminal state to hold it all together, tab management, job tracking, input handling, and rendering.
+- Data: TerminalState (X11 stuff, tabs), Tab (shell, input, jobs, past directory), Job (process details).
+- Flow: Set up X11, deal with events, run commands, and draw the UI.
+
+3. Features
+- Multi-tab action (up to 10), ties into a shell, runs external commands.
+- Built-ins: cd (with ~ or cd -), clear, history, jobs, fg, bg.
+- Job control (foreground/background, Ctrl+C/Ctrl+Z).
+- UI: ANSI colors, scrollback, clipboard, and a quick search.
+
+4. Implementation
+- Dependencies: X11, standard C libs, redirection.h, history.h (still need to finish those).
+- Key Functions: init_x11, create_shell_process, send_to_shell, execute_external_command, draw_terminal.
+- Key Presses:
+  - Enter: Run your command.
+  - Backspace/Delete: Zap characters.
+  - Arrows: Move around cursor/history/scroll.
+  - Tab/F1-F10: Jump between tabs.
+  - Ctrl+R: Dig through history.
+  - Ctrl+T: Pop a new tab.
+  - Ctrl+W: Close the current tab.
+  - Ctrl+C: Stop a process or clear input.
+  - Ctrl+Shift+C: Copy to clipboard.
+  - Ctrl+Z: Pause a process.
+  - Ctrl+A/E: Hop to start/end of line.
+  - Ctrl+V: Paste from clipboard.
+  - Ctrl+L: Wipe the screen.
+  - Ctrl+D: Send multi-line input.
+  - Ctrl+M: Flip multi-line mode.
+  - Escape: Bail out of search.

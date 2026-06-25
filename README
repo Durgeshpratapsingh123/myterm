@@ -1,0 +1,16 @@
+# On Ubuntu/Debian
+sudo apt-get install libx11-dev
+
+# for c in ubantu
+sudo apt update
+sudo apt install build-essential
+
+# Clean and rebuild
+make clean
+make run
+
+# Or compile manually
+gcc -Wall -Wextra -g -o myterm myterm.c history.c redirection.c -lX11
+
+# Run
+./myterm
